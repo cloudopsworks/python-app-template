@@ -1,3 +1,14 @@
+<!--
+##
+# (c) 2021-2026
+#     Cloud Ops Works LLC - https://cloudops.works/
+#     Find us on:
+#       GitHub: https://github.com/cloudopsworks
+#       WebSite: https://cloudops.works
+#     Distributed Under Apache v2.0 License
+#
+-->
+
 # Python Application Template
 
 ## Agent command policy
@@ -397,7 +408,17 @@ preview jobs call the provider-specific Blueprint actions alongside AWS and GCP.
 uses Terraform/OpenTofu to manage only application resources; provision
 the selected target and its registry/state dependencies first.
 
-GCP deployments use the GitHub Actions secret `DEPLOY_GCP_CREDENTIALS`.
+For GCP deploy, destroy, and unlock operations, configure the GitHub Actions
+secret `DEPLOY_GCP_CREDENTIALS`. In the deployment workflow,
+`gcp_credentials` is the reusable workflow input and `GOOGLE_CREDENTIALS`
+is the runtime environment variable passed to Terraform/OpenTofu, not a
+GitHub secret to configure.
+
+The container build jobs read `BUILD_GCP_CREDENTIALS` for GCP registry
+authentication. The GCP preview actions read `PREVIEW_GCP_CREDENTIALS`
+for creation and teardown. The shared PR deployment job can also expose
+`DEPLOY_GCP_CREDENTIALS` as `GOOGLE_CREDENTIALS` for existing
+non-native paths; that does not change the GCP preview action's input.
 
 The Azure and DigitalOcean target files already identify the cloud: put the
 target settings at the root under their workload key, without an outer
